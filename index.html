@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Héroes de Chile — Las personas que mueven la productividad del país</title>
+<meta name="description" content="Héroes de Chile visibiliza a las personas cuyo trabajo se le puede explicar a un niño como heroísmo. Historias reales, resultados medibles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0C1633;         /* azul noche institucional */
+    --azul-2:#122048;
+    --rojo:#C8102E;         /* rojo bandera, uso quirúrgico */
+    --oro:#D4A24E;          /* dorado insignia, apagado premium */
+    --oro-claro:#E8C98A;
+    --papel:#F7F6F2;
+    --tinta:#101426;
+    --gris:#7C86A6;
+    --linea:rgba(212,162,78,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    background:var(--azul);color:#F2F4FA;
+    font-family:'Archivo',system-ui,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .display{
+    font-family:'Fraunces',serif;font-weight:600;
+    line-height:1.04;letter-spacing:-.015em;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--oro);
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--oro)}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(12,22,51,.9);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(242,244,250,.08);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    max-width:1120px;margin:0 auto;padding:16px 24px;
+  }
+  .logo{
+    font-family:'Fraunces',serif;font-weight:600;font-size:19px;
+    text-decoration:none;display:flex;align-items:center;gap:10px;
+  }
+  .logo svg{width:16px;height:16px;flex:none}
+  .logo em{font-style:normal;color:var(--oro)}
+  .nav-links{display:flex;gap:30px;list-style:none;align-items:center}
+  .nav-links a{
+    text-decoration:none;font-size:14px;font-weight:500;color:var(--gris);
+    transition:color .2s;
+  }
+  .nav-links a:hover,.nav-links a:focus-visible{color:#fff}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:600;font-size:15px;
+    padding:14px 30px;border-radius:3px;transition:background .2s,color .2s,border-color .2s,transform .15s;
+    letter-spacing:.01em;
+  }
+  .btn:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+  .btn-oro{background:var(--oro);color:var(--tinta)}
+  .btn-oro:hover{background:var(--oro-claro);transform:translateY(-1px)}
+  .btn-linea{border:1px solid rgba(242,244,250,.3);color:#fff}
+  .btn-linea:hover{border-color:var(--oro);color:var(--oro-claro)}
+  .btn-tinta{border:1px solid rgba(16,20,38,.35);color:var(--tinta)}
+  .btn-tinta:hover{border-color:var(--tinta);background:var(--tinta);color:#fff}
+  .nav-links .btn{padding:9px 18px;font-size:13px}
+  @media(max-width:780px){.nav-links li:not(:last-child){display:none}}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    position:relative;overflow:hidden;padding:110px 0 100px;
+    background:
+      radial-gradient(1000px 520px at 82% -10%, rgba(212,162,78,.13), transparent 60%),
+      radial-gradient(800px 460px at -5% 105%, rgba(200,16,46,.12), transparent 55%),
+      linear-gradient(180deg, var(--azul) 0%, var(--azul-2) 100%);
+  }
+  .estrella-marca{
+    position:absolute;top:88px;right:6%;width:min(300px,28vw);opacity:.9;
+    animation:latir 7s ease-in-out infinite;
+  }
+  @keyframes latir{0%,100%{opacity:.55}50%{opacity:.95}}
+  .hero-content{position:relative;z-index:2;max-width:760px}
+  .hero-title{font-size:clamp(52px,9vw,118px);margin:22px 0 8px;color:#fff}
+  .hero-title .oro{color:var(--oro)}
+  .hero-sub{
+    max-width:620px;font-size:clamp(18px,2.2vw,21px);
+    margin:30px 0 44px;color:#C4CCE6;
+  }
+  .hero-sub strong{color:#fff;font-weight:600}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-transicion{
+    margin-top:64px;display:inline-flex;align-items:center;gap:10px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;color:var(--gris);
+  }
+  .hero-transicion s{opacity:.6}
+  .hero-transicion .flecha{color:var(--oro)}
+
+  /* ---------- Origen ---------- */
+  section{padding:100px 0}
+  .origen{background:var(--papel);color:var(--tinta)}
+  .origen .eyebrow{color:var(--rojo)}
+  .origen .eyebrow::before{background:var(--rojo)}
+  .origen-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  @media(max-width:860px){.origen-grid{grid-template-columns:1fr;gap:40px}}
+  .origen h2{font-size:clamp(34px,4.8vw,54px);margin:18px 0 24px;color:var(--tinta)}
+  .origen h2 .acento{color:var(--rojo)}
+  .origen p{font-size:18px;margin-bottom:18px;color:#3C445F}
+  .origen p strong{color:var(--tinta)}
+  .cita{
+    position:relative;background:#fff;border:1px solid rgba(16,20,38,.1);
+    border-top:3px solid var(--oro);border-radius:6px;
+    padding:44px 40px;box-shadow:0 24px 48px -24px rgba(16,20,38,.25);
+  }
+  .cita svg{width:22px;height:22px;margin-bottom:20px}
+  .cita blockquote{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(21px,2.5vw,26px);line-height:1.4;color:var(--tinta);
+  }
+  .cita cite{
+    display:block;margin-top:22px;font-style:normal;font-size:13px;
+    font-family:'IBM Plex Mono',monospace;letter-spacing:.06em;color:#7C86A6;
+  }
+
+  /* ---------- Definición ---------- */
+  .definicion{
+    background:var(--azul-2);text-align:center;
+    border-top:1px solid rgba(242,244,250,.06);
+    border-bottom:1px solid rgba(242,244,250,.06);
+  }
+  .definicion h2{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(26px,4vw,44px);line-height:1.25;
+    max-width:880px;margin:0 auto;color:#fff;
+  }
+  .definicion h2 em{font-style:italic;color:var(--oro-claro)}
+  .definicion p{
+    margin:26px auto 0;max-width:560px;color:#8E97B8;font-size:17px;
+  }
+
+  /* ---------- Galería ---------- */
+  .galeria{background:var(--azul)}
+  .galeria h2{font-size:clamp(34px,4.8vw,54px);margin:18px 0 12px;color:#fff}
+  .galeria .intro{color:#8E97B8;max-width:620px;margin-bottom:52px;font-size:18px}
+  .fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:rgba(242,244,250,.1)}
+  .ficha{
+    position:relative;background:var(--azul);padding:36px 32px 32px;
+    transition:background .25s;
+  }
+  .ficha:hover{background:var(--azul-2)}
+  .ficha::after{
+    content:"";position:absolute;left:32px;bottom:0;height:2px;width:0;
+    background:var(--oro);transition:width .3s ease;
+  }
+  .ficha:hover::after{width:56px}
+  .ficha .sector{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--oro);
+  }
+  .ficha h3{
+    font-family:'Fraunces',serif;font-weight:600;font-size:26px;
+    margin:16px 0 4px;color:#fff;line-height:1.1;
+  }
+  .ficha .cargo{font-size:14px;color:var(--gris);margin-bottom:16px}
+  .ficha .porque{font-size:15.5px;line-height:1.6;color:#C4CCE6}
+  .ficha .escuchar{
+    margin-top:20px;display:inline-block;font-size:13.5px;font-weight:600;
+    color:var(--oro-claro);text-decoration:none;
+  }
+  .ficha .escuchar:hover{text-decoration:underline}
+  .ficha.nomina .sector{color:var(--rojo)}
+  .ficha.nomina{background:linear-gradient(160deg, var(--azul-2), var(--azul))}
+
+  /* ---------- Frentes ---------- */
+  .frentes{background:var(--papel);color:var(--tinta)}
+  .frentes .eyebrow{color:var(--rojo)}
+  .frentes .eyebrow::before{background:var(--rojo)}
+  .frentes h2{font-size:clamp(34px,4.8vw,54px);margin:18px 0 48px}
+  .frentes-lista{list-style:none;border-top:1px solid rgba(16,20,38,.14)}
+  .frentes-lista li{
+    display:grid;grid-template-columns:120px 1fr auto;gap:28px;align-items:baseline;
+    padding:26px 4px;border-bottom:1px solid rgba(16,20,38,.14);
+    transition:padding-left .25s;
+  }
+  .frentes-lista li:hover{padding-left:14px}
+  @media(max-width:680px){.frentes-lista li{grid-template-columns:70px 1fr}}
+  .frentes-lista .rom{
+    font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:var(--oro);
+  }
+  .frentes-lista h3{font-family:'Fraunces',serif;font-weight:600;font-size:23px;margin-bottom:4px}
+  .frentes-lista p{color:#5B647F;font-size:15.5px}
+  .frentes-lista .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:#9AA2BC;
+  }
+  @media(max-width:680px){.frentes-lista .tag{display:none}}
+
+  /* ---------- Podcast ---------- */
+  .podcast{background:var(--azul)}
+  .podcast-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
+  @media(max-width:860px){.podcast-grid{grid-template-columns:1fr}}
+  .podcast h2{font-size:clamp(34px,4.8vw,54px);margin:18px 0 20px;color:#fff}
+  .podcast p{color:#8E97B8;margin-bottom:32px;font-size:18px}
+  .cifras{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(242,244,250,.12)}
+  .cifra{background:var(--azul);padding:30px 26px}
+  .cifra .valor{
+    font-family:'Fraunces',serif;font-weight:600;font-size:42px;
+    color:var(--oro);line-height:1;
+  }
+  .cifra .etiqueta{font-size:13px;color:var(--gris);margin-top:10px}
+
+  /* ---------- Nominar ---------- */
+  .nominar{
+    position:relative;text-align:center;padding:130px 0;overflow:hidden;
+    background:
+      radial-gradient(760px 400px at 50% 115%, rgba(212,162,78,.16), transparent 65%),
+      var(--azul-2);
+  }
+  .nominar .estrella-cta{width:34px;height:34px;margin:0 auto 26px;display:block}
+  .nominar h2{font-size:clamp(38px,6vw,74px);margin:0 auto 22px;max-width:820px;color:#fff}
+  .nominar h2 .oro{color:var(--oro)}
+  .nominar p{color:#A7B0CE;max-width:560px;margin:0 auto 42px;font-size:18px}
+
+  footer{
+    background:#080E22;padding:46px 0;color:var(--gris);font-size:14px;
+    border-top:1px solid rgba(242,244,250,.08);
+  }
+  .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  footer .mini{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em}
+  footer strong{color:#fff}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.visto{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="nav-inner">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.7 8.6 L21.8 9.1 L16.4 13.7 L18.1 20.6 L12 16.8 L5.9 20.6 L7.6 13.7 L2.2 9.1 L9.3 8.6 Z" fill="#D4A24E"/></svg>
+      Héroes <em>de Chile</em>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#origen">El origen</a></li>
+      <li><a href="#heroes">Los héroes</a></li>
+      <li><a href="#podcast">Podcast</a></li>
+      <li><a class="btn btn-oro" href="#nominar">Nominar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="estrella-marca" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#D4A24E" stroke-width=".6">
+      <circle cx="100" cy="100" r="96" opacity=".25"/>
+      <circle cx="100" cy="100" r="72" opacity=".35"/>
+    </g>
+    <path d="M100 40 L113 78 L153 80 L122 106 L132 145 L100 123 L68 145 L78 106 L47 80 L87 78 Z"
+          fill="none" stroke="#D4A24E" stroke-width="1.4"/>
+  </svg>
+  <div class="wrap hero-content">
+    <span class="eyebrow">Superhéroes de verdad</span>
+    <h1 class="display hero-title">Héroes<br><span class="oro">de Chile</span></h1>
+    <p class="hero-sub">
+      Hay personas cuyo trabajo es tan importante que a un niño se le explica
+      con una sola palabra: <strong>superhéroe</strong>. Aquí les ponemos nombre,
+      historia y resultados. Porque la productividad de Chile no la mueven
+      los decretos: la mueven las personas.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-oro" href="#nominar">Nominar un héroe</a>
+      <a class="btn btn-linea" href="#podcast">Escuchar el podcast</a>
+    </div>
+    <p class="hero-transicion">
+      <s>oportunidadpais.cl</s> <span class="flecha">→</span> heroesdechile.com
+    </p>
+  </div>
+</header>
+
+<section class="origen" id="origen">
+  <div class="wrap origen-grid">
+    <div class="reveal">
+      <span class="eyebrow">El origen</span>
+      <h2 class="display">Esto partió con una <span class="acento">pregunta de niño</span></h2>
+      <p>
+        Hace poco, la <strong>Ministra de Ciencia y Tecnología</strong> nos invitó
+        como familia a conocerla. En el camino, mi hijo me preguntó quién era ella.
+      </p>
+      <p>
+        Podría haberle hablado de carteras, presupuestos y políticas públicas.
+        En vez de eso le dije la verdad más simple: <strong>"es una superhéroe.
+        Su trabajo es que la ciencia mejore la vida de todos los chilenos"</strong>.
+      </p>
+      <p>
+        Esa palabra hizo transparente un rol que ningún organigrama puede explicar.
+        Y el día que la conocieron, mis hijos dijeron que había sido
+        <strong>el mejor día de su vida</strong>.
+      </p>
+      <p>
+        Ahí entendí lo que faltaba: Chile está lleno de superhéroes reales que
+        nadie presenta como tales. Este proyecto existe para cambiar eso.
+      </p>
+    </div>
+    <div class="cita reveal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.7 8.6 L21.8 9.1 L16.4 13.7 L18.1 20.6 L12 16.8 L5.9 20.6 L7.6 13.7 L2.2 9.1 L9.3 8.6 Z" fill="#D4A24E"/></svg>
+      <blockquote>
+        "Si no puedes explicarle a un niño por qué el trabajo de alguien
+        es heroico, quizás aún no entiendes su verdadero impacto."
+      </blockquote>
+      <cite>DIEGO ARIAS · FUNDADOR, HÉROES DE CHILE</cite>
+    </div>
+  </div>
+</section>
+
+<section class="definicion">
+  <div class="wrap reveal">
+    <h2>
+      Un héroe de Chile no vuela ni tiene capa.<br>
+      <em>Digitaliza una pyme. Certifica un oficio. Abre una puerta que estaba
+      cerrada. Hace que una política pública funcione de verdad.</em>
+    </h2>
+    <p>Heroísmo cotidiano, medible y replicable. Ese es el estándar de esta casa.</p>
+  </div>
+</section>
+
+<section class="galeria" id="heroes">
+  <div class="wrap">
+    <span class="eyebrow">Galería de héroes</span>
+    <h2 class="display reveal">Las personas detrás de los resultados</h2>
+    <p class="intro reveal">
+      Cada héroe llega con una historia verificable: qué hizo, a quiénes impactó
+      y qué podemos aprender. Estos son algunos de los últimos destacados.
+    </p>
+    <div class="fichas">
+      <article class="ficha reveal">
+        <span class="sector">Minería · Territorio</span>
+        <h3>Elizabeth Cameron</h3>
+        <p class="cargo">BHP Cerro Colorado</p>
+        <p class="porque">Liderazgo en la relación entre gran minería y comunidades de Tarapacá, con foco en empleabilidad local.</p>
+        <a class="escuchar" href="#podcast">Escuchar episodio →</a>
+      </article>
+      <article class="ficha reveal">
+        <span class="sector">Minería · Talento</span>
+        <h3>Gina Ocqueteau</h3>
+        <p class="cargo">SQM</p>
+        <p class="porque">Impulso a la formación y diversidad de talento en una de las industrias más estratégicas del país.</p>
+        <a class="escuchar" href="#podcast">Escuchar episodio →</a>
+      </article>
+      <article class="ficha reveal">
+        <span class="sector">Industria 4.0</span>
+        <h3>Cecilia Meléndez</h3>
+        <p class="cargo">IMPULSA 4.0</p>
+        <p class="porque">Certificación de perfiles Minería 4.0 con ChileValora: infraestructura invisible para la reconversión laboral.</p>
+        <a class="escuchar" href="#podcast">Escuchar episodio →</a>
+      </article>
+      <article class="ficha reveal">
+        <span class="sector">Inclusión</span>
+        <h3>Carolina García</h3>
+        <p class="cargo">Comunidad Inclusiva</p>
+        <p class="porque">Abrir el mercado laboral a personas históricamente excluidas, con resultados y no solo declaraciones.</p>
+        <a class="escuchar" href="#podcast">Escuchar episodio →</a>
+      </article>
+      <article class="ficha reveal">
+        <span class="sector">Gremios · Minería</span>
+        <h3>Dominique Viera</h3>
+        <p class="cargo">Aprimin</p>
+        <p class="porque">Articulación de proveedores mineros en torno a estándares de productividad y capital humano.</p>
+        <a class="escuchar" href="#podcast">Escuchar episodio →</a>
+      </article>
+      <article class="ficha nomina reveal">
+        <span class="sector">Próximamente</span>
+        <h3>¿Quién falta aquí?</h3>
+        <p class="cargo">Tu nominación</p>
+        <p class="porque">Conoces a alguien que un niño llamaría superhéroe si entendiera lo que hace. Cuéntanos su historia.</p>
+        <a class="escuchar" href="#nominar">Nominar ahora →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="frentes">
+  <div class="wrap">
+    <span class="eyebrow">Dónde buscamos héroes</span>
+    <h2 class="display reveal">Cinco frentes de la productividad</h2>
+    <ul class="frentes-lista">
+      <li class="reveal">
+        <span class="rom">I</span>
+        <div><h3>Minería y energía</h3><p>El motor exportador del país y toda su cadena de proveedores.</p></div>
+        <span class="tag">Cobre · Litio · H2V</span>
+      </li>
+      <li class="reveal">
+        <span class="rom">II</span>
+        <div><h3>Pymes y emprendimiento</h3><p>El 98% de las empresas de Chile, digitalizándose una a una.</p></div>
+        <span class="tag">Digitalización</span>
+      </li>
+      <li class="reveal">
+        <span class="rom">III</span>
+        <div><h3>Formación y talento digital</h3><p>Quienes reconvierten personas para los empleos que vienen.</p></div>
+        <span class="tag">Capital humano</span>
+      </li>
+      <li class="reveal">
+        <span class="rom">IV</span>
+        <div><h3>Sector público</h3><p>Funcionarios e instituciones que hacen que las políticas funcionen.</p></div>
+        <span class="tag">Estado ágil</span>
+      </li>
+      <li class="reveal">
+        <span class="rom">V</span>
+        <div><h3>Inclusión laboral</h3><p>Abrir el trabajo a mujeres, migrantes y grupos excluidos.</p></div>
+        <span class="tag">Más manos</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="podcast" id="podcast">
+  <div class="wrap podcast-grid">
+    <div class="reveal">
+      <span class="eyebrow">El podcast</span>
+      <h2 class="display">Conversaciones con héroes</h2>
+      <p>
+        Cada episodio es una historia en primera persona: decisiones difíciles,
+        resultados medibles y lecciones que otros pueden replicar. El mismo
+        formato que construyó Oportunidad País, ahora con identidad de héroe.
+      </p>
+      <a class="btn btn-linea" href="#">Ver todos los episodios</a>
+    </div>
+    <div class="cifras reveal">
+      <div class="cifra"><div class="valor">15M+</div><div class="etiqueta">Visualizaciones de contenido</div></div>
+      <div class="cifra"><div class="valor">100K+</div><div class="etiqueta">Seguidores en LinkedIn</div></div>
+      <div class="cifra"><div class="valor">50+</div><div class="etiqueta">Historias publicadas</div></div>
+      <div class="cifra"><div class="valor">5</div><div class="etiqueta">Frentes de productividad</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="nominar" id="nominar">
+  <div class="wrap reveal">
+    <svg class="estrella-cta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.7 8.6 L21.8 9.1 L16.4 13.7 L18.1 20.6 L12 16.8 L5.9 20.6 L7.6 13.7 L2.2 9.1 L9.3 8.6 Z" fill="#D4A24E"/></svg>
+    <h2 class="display">Todo héroe fue<br><span class="oro">nominado por alguien</span></h2>
+    <p>
+      Si conoces a una persona que un niño llamaría superhéroe si entendiera
+      lo que hace, cuéntanos su historia. Nosotros hacemos el resto.
+    </p>
+    <a class="btn btn-oro" href="#">Nominar un héroe de Chile</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <strong>Héroes de Chile</strong> · Un proyecto de Diego Arias
+      <div class="mini" style="margin-top:6px">ANTES OPORTUNIDADPAIS.CL · AHORA HEROESDECHILE.COM</div>
+    </div>
+    <div class="mini">LINKEDIN · SPOTIFY · YOUTUBE</div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visto'); obs.unobserve(e.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
